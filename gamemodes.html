@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gamemodes</title>
+    <link rel="icon" type="image/png" href="Website_Icon.png">
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="settings.css">
+    <style>
+        .gamemodes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .gamemode-card {
+            border-radius: 12px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .gamemode-icon {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .gamemode-card:hover .gamemode-icon {
+            transform: scale(1.1);
+        }
+
+        .gamemode-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .gamemode-desc {
+            font-size: 0.95rem;
+            opacity: 0.8;
+            line-height: 1.4;
+        }
+
+        /* Day Mode Styles */
+        body:not(.night-mode) .gamemode-card {
+            background-color: #f9f9f9;
+            color: #333;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        body:not(.night-mode) .gamemode-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        body:not(.night-mode) .gamemode-card.selected {
+            background-color: #dcdcdc;
+            /* Darker highlight for Day */
+            border-color: #bbb;
+            transform: scale(1.02);
+        }
+
+        /* Night Mode Styles */
+        body.night-mode .gamemode-card {
+            background-color: #333;
+            color: #eee;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        body.night-mode .gamemode-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+            background-color: #3a3a3a;
+        }
+
+        body.night-mode .gamemode-card.selected {
+            background-color: #4a4a4a;
+            /* Lighter highlight for Night */
+            border-color: #666;
+            transform: scale(1.02);
+        }
+
+        /* Selection Indicator */
+        .selection-indicator {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--box-ready-bg-day);
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .gamemode-card.selected .selection-indicator {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .selection-indicator::after {
+            content: '';
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            width: 5px;
+            height: 9px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: translate(-50%, -50%) rotate(45deg);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation Menu -->
+    <nav class="menu-bar">
+        <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="bugs.html">Bug Reports</a></li>
+            <li><a href="index.html">Game</a></li>
+            <li><a href="settings.html">Settings</a></li>
+            <li><a href="gamemodes.html" class="active">Gamemodes</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="page-container">
+        <h1>Gamemodes</h1>
+        <p>Select a game mode to play on the Game page.</p>
+
+        <div class="gamemodes-grid">
+            <!-- Reaction Time -->
+            <div class="gamemode-card" data-mode="reaction">
+                <div class="selection-indicator"></div>
+                <svg class="gamemode-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+                <div class="gamemode-title">Reaction Time</div>
+                <div class="gamemode-desc">The classic test. Click as fast as you can when the box turns green.</div>
+            </div>
+
+            <!-- Tracking -->
+            <div class="gamemode-card" data-mode="tracking">
+                <div class="selection-indicator"></div>
+                <svg class="gamemode-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="22" y1="12" x2="18" y2="12"></line>
+                    <line x1="6" y1="12" x2="2" y2="12"></line>
+                    <line x1="12" y1="6" x2="12" y2="2"></line>
+                    <line x1="12" y1="22" x2="12" y2="18"></line>
+                </svg>
+                <div class="gamemode-title">Tracking</div>
+                <div class="gamemode-desc">Keep your cursor on the moving target to score points.</div>
+            </div>
+
+            <!-- Recoil Control -->
+            <div class="gamemode-card" data-mode="recoil">
+                <div class="selection-indicator"></div>
+                <svg class="gamemode-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                </svg>
+                <div class="gamemode-title">Recoil Control</div>
+                <div class="gamemode-desc">Counteract the recoil pattern with precise mouse movements.</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="common.js" defer></script>
+    <script src="gamemodes.js" defer></script>
+</body>
+
+</html>

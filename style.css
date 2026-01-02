@@ -1,0 +1,540 @@
+/* --- Global & Body --- */
+body {
+    font-family: sans-serif;
+    background-color: var(--bg-color-day);
+    margin: 0;
+    padding-top: 80px; /* Space for the menu bar */
+    user-select: none; /* Prevent text selection */
+    -webkit-user-drag: none; /* Prevent dragging */
+    overflow-x: hidden; /* Prevent horizontal scrolling */
+    color: var(--text-color-day);
+    position: relative; /* For absolute positioning of children */
+}
+
+/* --- Game Container & Box --- */
+.container {
+    --final-scale: 1.2;
+    text-align: center;
+    transform: scale(var(--final-scale));
+    margin-top: 50px;
+}
+
+#box {
+    width: 250px;
+    height: 250px;
+    background-color: var(--box-bg-day);
+    margin: 25px auto;
+    cursor: pointer;
+    border-radius: 50%; /* Circle Shape */
+}
+
+#box.waiting {
+    background-color: var(--box-bg-day);
+}
+
+#box.ready {
+    background-color: var(--box-ready-bg-day);
+}
+
+/* --- Buttons --- */
+#startButton {
+    z-index: 20;
+    margin-top: 20px;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* --- Button Ripple Effect --- */
+button {
+    position: relative;
+    overflow: hidden;
+}
+
+button .ripple {
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    background: rgba(255,255,255,0.5);
+    animation: ripple-effect 600ms cubic-bezier(.2,.9,.2,1) forwards;
+    pointer-events: none;
+}
+
+@keyframes ripple-effect {
+    to { transform: scale(4); opacity: 0; }
+}
+
+/* --- Box Effects --- */
+#box.ready::before {
+    content: '';
+    position: absolute;
+    left: -40%;
+    top: -40%;
+    width: 180%;
+    height: 180%;
+    background: linear-gradient(120deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.18) 50%, rgba(255,255,255,0.06) 100%);
+    transform: rotate(12deg) translateX(-100%);
+    pointer-events: none;
+    border-radius: 50%;
+}
+
+@keyframes box-shine {
+    to { transform: rotate(12deg) translateX(100%); opacity: 0; }
+}
+
+
+/* --- Utility Classes --- */
+.fade-out {
+    opacity: 0;
+    transition: opacity 2s ease-out; /* Fade out over 2 seconds */
+}
+
+/* --- Leaderboard Button --- */
+#leaderboardButton {
+    position: absolute;
+    top: 70px;
+    left: 15px;
+    background: none;
+    border: 2px solid var(--button-border-color);
+    border-radius: 50%;
+    padding: 5px;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--icon-color);
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+    z-index: 1001; /* Ensure it's above the menu bar */
+}
+
+#leaderboardButton:hover {
+    background-color: rgba(128, 128, 128, 0.2);
+}
+
+#leaderboardButton svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* --- Leaderboard Panel --- */
+#leaderboardPanel {
+    opacity: 0;
+    visibility: hidden;
+    position: absolute;
+    top: 70px;
+    left: 25px;
+    width: 30%;
+    padding: 25px;
+    background-color: var(--container-bg-day);
+    color: var(--text-color-day);
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out, transform 0.3s ease-in-out;
+    transform: translateY(-20px);
+}
+
+#leaderboardPanel.leaderboard-panel-show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* --- Game Animations --- */
+.box-sparkles {
+    position: relative;
+}
+.box-sparkles::after {
+    content: '';
+    position: absolute;
+    inset: -8% -8%;
+    pointer-events: none;
+    background-image: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.95) 0 4px, transparent 5px),
+                      radial-gradient(circle at 80% 30%, rgba(255,220,80,0.95) 0 4px, transparent 6px),
+                      radial-gradient(circle at 40% 80%, rgba(120,200,255,0.9) 0 3px, transparent 5px);
+    background-repeat: no-repeat;
+    opacity: 0;
+    transform: scale(0.9);
+    animation: sparkles-pop 680ms ease-out forwards;
+}
+
+@keyframes sparkles-pop {
+    0% { opacity: 0; transform: scale(0.8) translateY(6px) rotate(-6deg); }
+    40% { opacity: 1; transform: scale(1.02) translateY(-4px) rotate(2deg); }
+    100% { opacity: 0; transform: scale(1.06) translateY(-22px) rotate(6deg); }
+}
+
+/* Explode Pulse */
+.box-explode {
+    animation: explode 420ms cubic-bezier(.22,.9,.3,1) forwards;
+}
+@keyframes explode {
+    0% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(255,255,255,0)); }
+    30% { transform: scale(1.18); filter: drop-shadow(0 12px 24px rgba(0,0,0,0.18)); }
+    100% { transform: scale(1); filter: drop-shadow(0 6px 12px rgba(0,0,0,0.12)); }
+}
+
+/* Snap Back */
+.box-snap {
+    animation: snap 420ms cubic-bezier(.2,.9,.2,1);
+}
+@keyframes snap {
+    0% { transform: translateY(0) scale(1); }
+    20% { transform: translateY(-8px) rotate(-2deg) scale(1.02); }
+    60% { transform: translateY(6px) rotate(2deg) scale(0.98); }
+    100% { transform: translateY(0) rotate(0) scale(1); }
+}
+
+/* Calm Fade */
+.box-calm {
+    animation: calm-fade 720ms ease-out forwards;
+}
+@keyframes calm-fade { 0% { opacity: 1; transform: scale(1); } 100% { opacity: 0.6; transform: scale(0.98); } }
+
+/* --- Micro-Interactions --- */
+button:active { transform: translateY(2px) scale(0.995); box-shadow: 0 2px 6px rgba(0,0,0,0.12) inset; }
+button { transition: transform 220ms cubic-bezier(.2,.9,.2,1), box-shadow 220ms; }
+
+/* --- Leaderboard Content --- */
+#leaderboardPanel {
+    backdrop-filter: blur(0px) saturate(1);
+}
+#leaderboardPanel.leaderboard-panel-show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+
+#leaderboardPanel h2 {
+    margin-top: 0;
+    font-size: 1.2em;
+    text-align: center;
+}
+
+#leaderboardPanel .close-button {
+    position: absolute;
+    top: 5px;
+    left: 10px;
+    font-size: 20px;
+    cursor: pointer;
+    color: var(--text-color-day);
+}
+
+#leaderboardPanel .close-button:hover,
+#leaderboardPanel .close-button:focus {
+    color: #f44336;
+}
+
+#scoreList {
+    list-style-type: none;
+    padding: 0;
+    margin: 10px 0;
+}
+
+#scoreList li {
+    padding: 5px 0;
+    border-bottom: 1px solid var(--text-color-day);
+    font-size: 0.9em;
+    text-align: center;
+}
+
+#scoreList li:last-child {
+    border-bottom: none;
+}
+
+#leaderboardPanel p {
+    text-align: center;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+body.leaderboard-right #leaderboardButton {
+    left: auto;
+    right: 15px;
+}
+
+body.leaderboard-right #leaderboardPanel {
+    left: auto;
+    right: 25px;
+}
+
+body.leaderboard-right #leaderboardPanel .close-button {
+    left: auto;
+    right: 10px;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .container {
+        transform: scale(1);
+        margin-top: 30px;
+    }
+
+    #box {
+        width: 200px;
+        height: 200px;
+    }
+
+    #leaderboardPanel {
+        width: 80%;
+        left: 10%;
+        right: 10%;
+    }
+
+    body.leaderboard-right #leaderboardPanel {
+        left: 10%;
+        right: 10%;
+    }
+
+    #leaderboardButton {
+        top: 120px;
+    }
+}
+
+/* --- Confetti --- */
+#confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #f00;
+    opacity: 0.7;
+    animation: confetti-fall 5s linear forwards;
+}
+
+@keyframes confetti-fall {
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+.high-score {
+    font-weight: bold;
+    color: #ffd700;
+}
+
+.high-score::before {
+    content: '⭐';
+    margin-right: 0.5em;
+}
+
+#challengeButton {
+    margin-left: 10px;
+}
+
+/* --- Modals --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.modal-overlay.show {
+    opacity: 1;
+}
+
+.modal-content {
+    background-color: var(--container-bg-day);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+    position: relative;
+    transform: translateY(-20px);
+    transition: transform 0.3s ease-in-out;
+}
+
+.modal-overlay.show .modal-content {
+    transform: translateY(0);
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    color: var(--text-color-day);
+}
+
+.modal-content p {
+    color: var(--text-color-day);
+    margin-bottom: 20px;
+}
+
+#challengeLink {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid var(--button-border-color);
+    border-radius: 5px;
+    background-color: var(--bg-color-day);
+    color: var(--text-color-day);
+    text-align: center;
+}
+
+#copyChallengeLink {
+    width: 100%;
+}
+
+.modal-content .close-button {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    color: var(--text-color-day);
+    cursor: pointer;
+}
+
+/* --- Tracking Mode Overrides --- */
+body:has(#box.tracking-mode) #box {
+    z-index: 30;
+}
+
+body:has(#box.tracking-mode) #startButton {
+    margin-top: 140px;
+}
+
+body:has(#box.tracking-mode) .container {
+    margin-top: 150px;
+}
+
+body.tracking-round-active #leaderboardButton,
+body.tracking-round-active #leaderboardPanel,
+body.tracking-round-active .container > *:not(#box):not(#result) {
+    display: none !important;
+}
+
+body.tracking-round-active .container {
+    position: fixed;
+    top: 240px; /* Moved lower as requested */
+    left: 250px;
+    right: 250px;
+    bottom: 100px;
+    width: auto;
+    height: auto;
+    margin: 0 !important;
+    transform: none;
+    border: 4px solid var(--text-color-day);
+    border-radius: 15px;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
+    box-sizing: border-box;
+    z-index: 50;
+    background-color: var(--bg-color-day);
+}
+
+@media (max-width: 768px) {
+    body.tracking-round-active .container {
+        top: 160px;
+        left: 15px;
+        right: 15px;
+        bottom: 15px;
+    }
+}
+
+body.tracking-round-active #box {
+    position: absolute;
+    margin: 0;
+    z-index: 30;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* --- Tracking Score Display --- */
+#result.tracking-score-result {
+    position: fixed !important;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Courier New', Courier, monospace; /* Monospace for pixel/retro feel */
+    font-size: 5rem;
+    font-weight: 900;
+    color: var(--text-color-day);
+    z-index: 2000;
+    text-shadow: 4px 4px 0px rgba(0,0,0,0.2); /* Blocky shadow for depth */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    background: rgba(0, 0, 0, 0.6); /* Dim background for focus */
+    padding: 2rem 4rem;
+    border-radius: 1rem;
+    backdrop-filter: blur(4px);
+    border: 4px solid var(--text-color-day);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    /* Smooth transition for position and appearance */
+    transition: top 1s cubic-bezier(0.19, 1, 0.22, 1), transform 1s cubic-bezier(0.19, 1, 0.22, 1), font-size 1s ease, padding 1s ease, background-color 1s ease;
+    will-change: top, transform;
+}
+
+#result.tracking-score-result.score-moved-top {
+    top: 12%; /* Move to 12% from top (approx 100px) */
+    transform: translate(-50%, -50%); /* Maintain centering */
+    font-size: 3rem; /* Shrink slightly */
+    padding: 1rem 2rem;
+    background: rgba(0, 0, 0, 0.4); /* Less intrusive background */
+    backdrop-filter: blur(2px);
+}
+
+.score-pop-in {
+    animation: scorePop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes scorePop {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8);
+        filter: blur(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* --- Score Blur Effect --- */
+body.score-blur-active .container > *:not(#result),
+body.score-blur-active .menu-bar,
+body.score-blur-active #leaderboardButton {
+    filter: blur(5px);
+    pointer-events: none;
+    transition: filter 0.5s ease;
+}
+
+body.score-showing .container {
+    transform: none !important;
+    filter: none !important;
+    perspective: none !important;
+    contain: none !important;
+    will-change: auto !important;
+}

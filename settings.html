@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reaction Time Test</title>
+    <link rel="icon" type="image/png" href="Website_Icon.png">
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="settings.css">
+    <style>
+        /* Custom Checkbox Styles */
+        .custom-checkbox-container {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .custom-checkbox-container input[type="checkbox"] {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .checkmark {
+            position: relative;
+            height: 22px;
+            width: 22px;
+            background-color: #eee;
+            border: 1px solid #aaa;
+            border-radius: 4px;
+            transition: background-color 0.2s ease;
+        }
+
+        .custom-checkbox-container:hover .checkmark {
+            background-color: #ddd;
+        }
+
+        /* Day Mode: When checked, show a blue background and a white checkmark */
+        .custom-checkbox-container input:checked~.checkmark {
+            background-color: white;
+            /* White inside */
+            border-color: #aaa;
+            /* Darker grey outline */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+            /* Grey checkmark */
+            background-size: 80%;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* Night Mode: Unchecked styles */
+        .night-mode .checkmark {
+            background-color: #333;
+            border-color: #555;
+        }
+
+        .night-mode .custom-checkbox-container:hover .checkmark {
+            background-color: #444;
+        }
+
+        /* Night Mode: When checked, show a grey background and a white checkmark */
+        .night-mode .custom-checkbox-container input:checked~.checkmark {
+            background-color: #555;
+            /* Grey background */
+            border-color: #555;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Menu -->
+    <nav class="menu-bar">
+        <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="bugs.html">Bug Reports</a></li>
+            <li><a href="index.html">Game</a></li>
+            <li><a href="settings.html" class="active">Settings</a></li>
+            <li><a href="gamemodes.html">Gamemodes</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Settings Container -->
+    <main class="page-container settings-container">
+        <div class="settings-slider-viewport">
+            <div class="settings-slider">
+                <div class="slide" id="game-settings">
+                    <div class="settings-header">
+                        <button class="arrow left-arrow" style="visibility: hidden;">&lt;</button>
+                        <h2>Game Settings</h2>
+                        <button class="arrow right-arrow" style="visibility: hidden;">&gt;</button>
+                    </div>
+                    <div class="setting-item theme-button-container">
+                        <div id="themeToggle" class="big-theme-button">
+                            <span id="themeValue">Day</span>
+                            <div class="help-icon" data-tooltip="Change the site's color scheme."
+                                data-modal-title="About Themes"
+                                data-modal-text="This setting toggles between a light (Day) and dark (Night) theme for the entire website, changing colors to be easier on your eyes depending on your preference.">
+                                ?</div>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <label for="countdownToggle" id="countdownToggleLabel"
+                            class="setting-item-header-title">3-Seconds Countdown:
+                            <div class="help-icon" data-tooltip="Enable or disable the pre-game countdown."
+                                data-modal-title="About the Countdown"
+                                data-modal-text="When enabled, a countdown will appear before the box is ready to turn green. You can change the duration of this countdown in the 'Seconds' setting below.">
+                                ?</div>
+                        </label>
+                        <label class="custom-checkbox-container" for="countdownToggle">
+                            <input type="checkbox" id="countdownToggle">
+                            <span class="checkmark"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label for="fastPerformanceToggle" class="setting-item-header-title">Fast Performance:
+                            <div class="help-icon" data-tooltip="Disable animations for better performance."
+                                data-modal-title="About Fast Performance Mode"
+                                data-modal-text="Enabling this mode will disable all animations and transitions across the site. This can improve performance on older devices or for users who prefer a more static interface. This will override the 'Fade-in Animation' setting.">
+                                ?</div>
+                        </label>
+                        <label class="custom-checkbox-container" for="fastPerformanceToggle">
+                            <input type="checkbox" id="fastPerformanceToggle">
+                            <span class="checkmark"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label for="helpIconsToggle" class="setting-item-header-title">Show Help Icons:
+                            <div class="help-icon" data-tooltip="Show or hide all help icons."
+                                data-modal-title="About Help Icons"
+                                data-modal-text="This setting allows you to show or hide all the question mark icons on this page. Hiding them can provide a cleaner look if you are already familiar with the settings.">
+                                ?</div>
+                        </label>
+                        <label class="custom-checkbox-container" for="helpIconsToggle">
+                            <input type="checkbox" id="helpIconsToggle">
+                            <span class="checkmark"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item" id="countdownSecondsRow">
+                        <label for="countdownSeconds" class="setting-item-header-title">Seconds:
+                            <div class="help-icon" data-tooltip="Set the countdown duration."
+                                data-modal-title="About Countdown Seconds"
+                                data-modal-text="This sets the length of the countdown, from 1 to 5 seconds. This setting is only active if the countdown is enabled.">
+                                ?</div>
+                        </label>
+                        <div id="countdownSeconds" class="setting-options">
+                            <span class="option" data-value="1">1</span>
+                            <span class="option" data-value="2">2</span>
+                            <span class="option" data-value="3">3</span>
+                            <span class="option" data-value="4">4</span>
+                            <span class="option" data-value="5">5</span>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <label class="setting-item-header-title">Scores:
+                            <div class="help-icon" data-tooltip="Change the position of the leaderboard."
+                                data-modal-title="About Score Position"
+                                data-modal-text="This setting determines on which side of the screen the leaderboard panel appears when you open it on the game page.">
+                                ?</div>
+                        </label>
+                        <div id="leaderboardPosition" class="setting-options">
+                            <span class="option" data-value="left">Left</span>
+                            <span class="option" data-value="right">Right</span>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <label for="menuUnderlineColor" class="setting-item-header-title">Underline Color:
+                            <div class="help-icon" data-tooltip="Customize the menu's underline color."
+                                data-modal-title="About Underline Color"
+                                data-modal-text="Personalize the color of the active underline bar in the main navigation menu. Click the color square to open a color picker. The 'Reset' button will restore the default color for the current theme.">
+                                ?</div>
+                        </label>
+                        <div class="setting-controls">
+                            <span class="control color-control">
+                                <input type="color" id="menuUnderlineColor" value="#00aaff">
+                            </span>
+                            <button id="resetUnderlineColor" class="reset-btn control"
+                                title="Reset underline color to theme default">Reset</button>
+                        </div>
+                        <span id="resetMsg" class="reset-msg" aria-live="polite" style="display:none">Underline color
+                            reset</span>
+                    </div>
+                    <div class="setting-item">
+                        <label for="underlineStyle" class="setting-item-header-title">Underline Style:
+                            <div class="help-icon" data-tooltip="Change the style of the menu's underline."
+                                data-modal-title="About Underline Style"
+                                data-modal-text="Change the appearance of the active underline in the navigation menu. You can choose between the default solid line, a dotted line, or a dashed line.">
+                                ?</div>
+                        </label>
+                        <div id="underlineStyle" class="setting-options">
+                            <span class="option" data-value="default">Default</span>
+                            <span class="option" data-value="dotted">Dotted</span>
+                            <span class="option" data-value="dashed">Dashed</span>
+                        </div>
+                    </div>
+                    <div class="setting-item dropdown">
+                        <div class="setting-item-header">
+                            <div class="setting-item-header-title">
+                                <label>Keybinds:</label>
+                                <div class="help-icon" data-tooltip="Customize your keyboard controls."
+                                    data-modal-title="About Keybinds"
+                                    data-modal-text="Set custom keys for starting the game, clicking the box, and canceling a round. Click the 'expand' arrow to see more options, including resetting keybinds to default.">
+                                    ?</div>
+                            </div>
+                            <div class="setting-item-header-button" id="keybindsExpandButton">
+                                <button id="expandKeybinds" class="expand-btn">&darr;</button>
+                            </div>
+                        </div>
+                        <div id="keybindsDropdownContent" class="dropdown-content">
+                            <div class="keybind-container">
+                                <div class="keybind-setting">
+                                    <label for="keyStart">Start Game</label>
+                                    <input type="text" id="keyStart" class="key-input" maxlength="1" value="S">
+                                </div>
+                                <div class="keybind-setting">
+                                    <label for="keyCancel">Cancel Game</label>
+                                    <input type="text" id="keyCancel" class="key-input" maxlength="1" value="C">
+                                </div>
+                                <div class="keybind-setting">
+                                    <label for="keyClick">Reaction Click</label>
+                                    <input type="text" id="keyClick" class="key-input" value="Any Key" readonly>
+                                </div>
+                            </div>
+                            <div class="keybind-controls">
+                                <button id="resetKeybinds" class="reset-btn control">Reset to Default</button>
+                                <label class="custom-checkbox-container" for="keybindsToggle">
+                                    <span style="margin-right: 10px;">Enabled</span>
+                                    <input type="checkbox" id="keybindsToggle">
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="setting-item dropdown">
+                        <div class="setting-item-header">
+                            <div class="setting-item-header-title">
+                                <label for="animationStyle" id="animationStyleLabel">Fade-in Animation:</label>
+                                <div class="help-icon" data-tooltip="Choose a fade-in animation for when pages load."
+                                    data-modal-title="About Fade-in Animations"
+                                    data-modal-text="This setting controls the animation that plays when a page loads. You can turn it on or off, and choose from several styles to personalize your experience. Note: 'Fast Performance' mode will override this setting.">
+                                    ?</div>
+                            </div>
+                            <div class="setting-item-header-button">
+                                <button class="expand-btn">&darr;</button>
+                            </div>
+                        </div>
+                        <div class="dropdown-content">
+                            <div class="animation-setting-container">
+                                <div id="animationToggle" class="setting-item-center">
+                                    <span id="animationToggleValue" class="option">Off</span>
+                                </div>
+                                <div class="spacer"></div>
+                                <div id="animationOptionsContainer" class="setting-options-container"
+                                    style="display: none;">
+                                    <div id="animationStyle" class="setting-options expandable">
+                                        <span class="option" data-value="subtle">Subtle</span>
+                                        <span class="option" data-value="slide">Slide</span>
+                                        <span class="option" data-value="blur">Blur</span>
+                                        <span class="option" data-value="zoom">Zoom</span>
+                                        <span class="option" data-value="pixelated">Pixelated</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <div id="confirmationModal" class="modal-container" style="display: none;">
+        <div class="modal-content">
+            <h3 id="confirmationTitle">Confirmation</h3>
+            <p id="confirmationText"></p>
+            <div class="modal-buttons">
+                <button id="confirmYes" class="modal-button">Yes</button>
+                <button id="confirmNo" class="modal-button">No</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="helpModal" class="modal-container" style="display: none;">
+        <div class="modal-content">
+            <button class="modal-close-btn">&times;</button>
+            <h3 id="modalTitle"></h3>
+            <p id="modalText"></p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="./common.js" defer></script>
+    <script src="./settings.js" defer></script>
+</body>
+
+</html>

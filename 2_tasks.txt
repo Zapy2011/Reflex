@@ -1,0 +1,25 @@
+1. [x] Game: Start/Cancel Button
+2. [x] Game: Reaction Mode (click when green)
+3. [x] Game: Tracking Mode (10s moving-target percentage)
+4. [x] Game: Recoil Mode (recoil target + user correction)
+5. [x] Game: Result Display (reaction time / percentage)
+6. [x] Game: Countdown before start (configurable 1-5s)
+7. [x] Game: Click-lock / Too-early handling
+8. [x] UI: Confetti on new high score
+9. [x] Leaderboard: Last 5 Scores per gamemode
+10. [x] Leaderboard: Average Score display (per gamemode)
+11. [x] Leaderboard: Best / High Score highlighting
+12. [x] Leaderboard: Animated entries
+13. [x] Settings: Theme (Day/Night)
+14. [x] Settings: Countdown toggle & duration
+15. [x] Settings: Fast Performance (disable animations)
+16. [x] Settings: Fade-in Animation style (Subtle, Slide, Blur, Zoom, Pixelated)
+17. [x] Settings: Help icons visibility + help modals
+18. [x] Settings: Leaderboard position (Left/Right)
+19. [x] Settings: Menu underline color and reset confirmation
+20. [x] Settings: Menu underline style (Default, Dotted, Dashed)
+21. [x] Settings: Keybinds (Start/Cancel/Click) persisted + Reset
+22. [x] Controls: Keyboard shortcuts
+23. [x] Pages: Gamemode selection page
+24. [x] Pages: About Us
+25. [x] Pages: Bug Reports

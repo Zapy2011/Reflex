@@ -1,0 +1,84 @@
+# Product Requirements Document: Reaction Time Test
+
+## 1. Overview
+
+The Reaction Time Test is a web-based application that allows users to measure their reaction time and mouse precision. The application is designed to be simple, intuitive, and engaging, with a clean user interface, multiple game modes, and fun animations.
+
+## 2. Goals
+
+*   To provide users with a simple and accurate way to measure their reaction time.
+*   To create a fun and engaging user experience with multiple challenges.
+*   To allow users to track their progress over time locally.
+*   To provide users with a variety of customization options for accessibility and preference.
+
+## 3. Target Audience
+
+The target audience for this application is anyone who is interested in measuring their reaction time, including gamers, athletes, and anyone who wants to improve their cognitive abilities or mouse control.
+
+## 4. User Stories
+
+*   As a user, I want to be able to start the reaction time test with a single click or keypress.
+*   As a user, I want to choose between different game modes (Reaction, Tracking, Recoil).
+*   As a user, I want to be able to see my reaction time or accuracy score immediately.
+*   As a user, I want to be able to see my previous scores so that I can track my progress.
+*   As a user, I want to be able to customize the application's settings, such as the theme, countdown, and animations.
+*   As a user, I want to be able to play the game with my keyboard or mouse.
+
+## 5. Features
+
+### 5.1. Game Modes
+
+*   **Reaction Time:** The classic test. Click as fast as you can when the box turns green.
+*   **Tracking:** Keep your cursor on the moving target to score points. Stores 10s moving-target percentage.
+*   **Recoil Control:** Counteract the recoil pattern with precise mouse movements.
+
+**Common Game Features:**
+*   **Start/Cancel Button:** Users can start and cancel the test.
+*   **Result Display:** The user's reaction time (ms) or accuracy percentage is displayed.
+*   **Countdown:** An optional countdown before the test starts (configurable).
+
+### 5.2. Leaderboard
+
+*   **Last 5 Scores:** The application stores and displays the user's last 5 scores.
+*   **Average Score:** The application calculates and displays the average of the last 5 scores.
+*   **High Score:** The user's best score is highlighted.
+*   **Confetti:** Celebratory confetti animation on a new high score.
+
+### 5.3. Settings
+
+*   **Theme:** Switch between Light (Day) and Dark (Night) themes.
+*   **Countdown:**
+    *   Enable/Disable countdown.
+    *   Set duration (1-5 seconds).
+*   **Performance & Visuals:**
+    *   **Fast Performance:** Toggle to disable all animations for better performance (overrides Fade-in).
+    *   **Fade-in Animation:** Choose from Subtle, Slide, Blur, Zoom, Pixelated, or Off.
+    *   **Help Icons:** Show or hide help tooltips throughout the settings.
+*   **Interface:**
+    *   **Leaderboard Position:** Display on Left or Right.
+    *   **Menu Underline:**
+        *   Customize Color (with Reset option and data-loss confirmation).
+        *   Customize Style (Default, Dotted, Dashed).
+*   **Controls:**
+    *   **Keybinds:** Customize Start, Cancel, and Click keys.
+    *   Reset to Default.
+    *   Enable/Disable keybinds.
+
+### 5.4. Other Pages
+
+*   **Gamemodes:** A dedicated page to select the desired game mode.
+*   **About Us:** A page with information about the project and its developer.
+*   **Bug Reports:** A page with instructions on how to report bugs.
+
+## 6. Design and User Experience
+
+*   **User Interface:** The application has a clean and intuitive user interface with a navigation menu.
+*   **Animations:** The application uses animations (fade-ins, hover effects, confetti) to engage users.
+*   **Responsiveness:** The application is responsive and works well on a variety of devices.
+
+## 7. Technical Details
+
+*   **Frontend:** The application is built with HTML, CSS, and JavaScript.
+*   **Storage:** The application uses `localStorage` to store user scores, settings, and keybinds.
+*   **Deployment:** The application is deployed as a static website.
+*   **Code Quality:** The code is well-structured, commented, and easy to maintain.
